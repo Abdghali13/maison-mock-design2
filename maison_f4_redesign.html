@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison — Feature 4 · The Atelier · Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Amiri:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════════════════════
+   MAISON — QUIET ATELIER
+   A design philosophy of restraint as sovereignty.
+   Everything here is deliberate. Nothing competes.
+   ════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Material palette — five pigments, nothing more */
+  --papier: #F5F2EC;
+  --creme:  #EBE6DC;
+  --os:     #DDD6C8;
+  --tabac:  #8B6F47;
+  --encre:  #0A0A0A;
+
+  /* Ink alpha — for whispering */
+  --ink-85:  rgba(10,10,10,0.85);
+  --ink-72:  rgba(10,10,10,0.72);
+  --ink-55:  rgba(10,10,10,0.55);
+  --ink-38:  rgba(10,10,10,0.38);
+  --ink-22:  rgba(10,10,10,0.22);
+  --ink-12:  rgba(10,10,10,0.12);
+  --ink-06:  rgba(10,10,10,0.06);
+
+  /* Paper on dark */
+  --paper-85: rgba(245,242,236,0.85);
+  --paper-72: rgba(245,242,236,0.72);
+  --paper-55: rgba(245,242,236,0.55);
+  --paper-22: rgba(245,242,236,0.22);
+
+  /* The only other colour — used once or twice, a single dot */
+  --signal: #B84A32;
+
+  /* Type — the soul */
+  --f-display: 'Italiana', 'Didot', serif;
+  --f-serif:   'Cormorant Garamond', Georgia, serif;
+  --f-arabic:  'Amiri', serif;
+  --f-mono:    'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+  /* Rhythm — multiples of 4 only */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #ECE7DA;
+  color: var(--encre);
+  font-family: var(--f-serif);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  font-feature-settings: "liga", "kern", "ss01";
+}
+
+body[dir="rtl"] { font-family: var(--f-arabic); }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink-22); }
+
+img, svg { display: block; max-width: 100%; }
+
+/* ════════════════════════════════════════════════════════════════════
+   APP SHELL — sidebar + stage
+   ════════════════════════════════════════════════════════════════════ */
+
+.shell {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 100vh;
+}
+
+/* ─── SIDEBAR — the archivum index ─── */
+.sidebar {
+  background: var(--papier);
+  border-right: 1px solid var(--ink-12);
+  padding: var(--s6) var(--s5);
+  overflow-y: auto;
+  max-height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.sb-title {
+  font-family: var(--f-display);
+  font-size: 44px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  margin-bottom: var(--s2);
+}
+
+.sb-sub {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-55);
+  margin-bottom: var(--s6);
+}
+
+.sb-rule-tabac {
+  height: 1px;
+  width: 32px;
+  background: var(--tabac);
+  margin: var(--s5) 0;
+}
+
+.sb-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: var(--s5);
+  border: 1px solid var(--encre);
+}
+
+.sb-tab {
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--encre);
+  padding: 12px 0;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--encre);
+  transition: all 0.2s ease;
+}
+
+.sb-tab:last-child { border-right: none; }
+.sb-tab:hover { background: var(--creme); }
+.sb-tab.active { background: var(--encre); color: var(--papier); }
+
+.sb-langs {
+  display: flex;
+  gap: 0;
+  margin-bottom: var(--s6);
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.sb-lang {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 10px 0;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--ink-55);
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.15s ease;
+}
+
+.sb-lang:hover { color: var(--encre); }
+.sb-lang.active { color: var(--encre); border-bottom-color: var(--tabac); }
+
+.sb-section {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-55);
+  margin: var(--s5) 0 var(--s3);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.sb-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  padding: 10px 0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-left: 2px solid transparent;
+  padding-left: 10px;
+  margin-left: -10px;
+}
+
+.sb-item:hover .sb-it-title { color: var(--encre); }
+.sb-item.active { border-left-color: var(--tabac); }
+.sb-item.active .sb-it-title { font-style: italic; color: var(--encre); }
+
+.sb-it-num {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--ink-55);
+  flex-shrink: 0;
+  min-width: 28px;
+}
+
+.sb-it-title {
+  font-family: var(--f-serif);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-72);
+  line-height: 1.3;
+}
+
+.sb-foot {
+  margin-top: var(--s8);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--ink-12);
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-55);
+  line-height: 1.9;
+}
+
+.sb-seal {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--tabac);
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* ─── STAGE — where the phone lives ─── */
+.stage {
+  padding: var(--s8) var(--s6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--s5);
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 800px 400px at 50% 0%, rgba(139,111,71,0.06), transparent 70%),
+    #ECE7DA;
+}
+
+.stage-cap {
+  text-align: center;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-55);
+}
+
+.stage-cap-num {
+  color: var(--encre);
+  margin-right: 16px;
+}
+
+.stage-cap-rule {
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--tabac);
+  vertical-align: middle;
+  margin: 0 12px;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   PHONE FRAME — dimensions close to real iPhone 15 Pro
+   ════════════════════════════════════════════════════════════════════ */
+
+.phone {
+  width: 390px;
+  height: 844px;
+  background: #0a0a0a;
+  border-radius: 54px;
+  padding: 11px;
+  position: relative;
+  box-shadow:
+    0 2px 4px rgba(10,10,10,0.04),
+    0 20px 50px rgba(10,10,10,0.14),
+    0 60px 120px rgba(10,10,10,0.08),
+    0 0 0 1px rgba(10,10,10,0.08);
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: var(--papier);
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Dynamic island */
+.phone::before {
+  content: '';
+  position: absolute;
+  top: 23px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 36px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 10;
+}
+
+/* Status bar */
+.sb-bar {
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 34px 0;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--encre);
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.sb-bar.dark { color: var(--papier); }
+.sb-bar-r { display: flex; gap: 7px; align-items: center; font-size: 11px; }
+
+.scr {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+}
+
+.scr.active { display: flex; }
+
+/* ════════════════════════════════════════════════════════════════════
+   TYPOGRAPHY — the voice
+   ════════════════════════════════════════════════════════════════════ */
+
+.display {
+  font-family: var(--f-display);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--encre);
+  letter-spacing: -0.003em;
+}
+
+.d-xxl { font-size: 64px; line-height: 0.92; }
+.d-xl  { font-size: 48px; line-height: 0.98; }
+.d-l   { font-size: 36px; line-height: 1.04; }
+.d-m   { font-size: 26px; line-height: 1.1; }
+.d-s   { font-size: 20px; line-height: 1.15; letter-spacing: 0.01em; }
+
+body[dir="rtl"] .display { font-family: var(--f-arabic); letter-spacing: 0; }
+
+.serif {
+  font-family: var(--f-serif);
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 300;
+  color: var(--ink-85);
+}
+
+.serif-l { font-size: 17px; line-height: 1.6; }
+.serif-s { font-size: 13px; line-height: 1.5; color: var(--ink-72); }
+
+.it {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-72);
+}
+
+.it-l { font-size: 18px; line-height: 1.5; }
+.it-s { font-size: 13px; line-height: 1.5; }
+
+body[dir="rtl"] .serif, body[dir="rtl"] .serif-l, body[dir="rtl"] .serif-s,
+body[dir="rtl"] .it, body[dir="rtl"] .it-l, body[dir="rtl"] .it-s {
+  font-family: var(--f-arabic);
+  font-style: normal;
+}
+
+.label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-55);
+  font-weight: 400;
+}
+
+.label-s { font-size: 8.5px; letter-spacing: 0.26em; }
+.label-l { font-size: 11px; letter-spacing: 0.32em; }
+.label-ink    { color: var(--encre); }
+.label-paper  { color: var(--paper-72); }
+.label-tabac  { color: var(--tabac); }
+
+.mono { font-family: var(--f-mono); font-size: 12px; color: var(--encre); font-weight: 400; letter-spacing: 0.02em; }
+.mono-s { font-size: 10px; letter-spacing: 0.08em; }
+.mono-l { font-size: 14px; }
+
+/* spacing helpers — explicit, no ambiguity */
+.mt1{margin-top:4px}.mt2{margin-top:8px}.mt3{margin-top:12px}.mt4{margin-top:16px}
+.mt5{margin-top:24px}.mt6{margin-top:32px}.mt7{margin-top:48px}.mt8{margin-top:64px}
+.mb2{margin-bottom:8px}.mb3{margin-bottom:12px}.mb4{margin-bottom:16px}.mb5{margin-bottom:24px}
+
+/* ════════════════════════════════════════════════════════════════════
+   PRIMITIVES
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Top navigation — the threshold between screens */
+.topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px 20px;
+  min-height: 44px;
+}
+
+.nav-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: var(--f-mono);
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--encre);
+}
+
+.nav-title {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-72);
+}
+
+/* Body wrapper */
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.body.edge { padding: 0; }
+
+/* The only button styles the whole app needs */
+.btn {
+  width: 100%;
+  padding: 18px 24px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 400;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-ink {
+  background: var(--encre);
+  color: var(--papier);
+}
+
+.btn-ink:hover { background: #1a1a1a; }
+
+.btn-paper {
+  background: transparent;
+  color: var(--encre);
+  border: 1px solid var(--encre);
+}
+
+.btn-paper:hover { background: var(--encre); color: var(--papier); }
+
+.btn-text {
+  background: transparent;
+  color: var(--ink-72);
+  padding: 12px 0;
+  width: auto;
+  text-align: left;
+}
+
+.btn-text:hover { color: var(--encre); }
+
+/* Inputs — the underline idiom, no box */
+.field {
+  margin-top: 20px;
+}
+
+.field-l {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-55);
+  margin-bottom: 6px;
+}
+
+.input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ink-22);
+  padding: 8px 0;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--encre);
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.input:focus { border-bottom-color: var(--tabac); }
+.input::placeholder { color: var(--ink-22); }
+
+/* Rules and seals */
+.rule       { height: 1px; background: var(--ink-12); width: 100%; }
+.rule-ink   { height: 1px; background: var(--encre); width: 100%; }
+.rule-short { height: 1px; width: 48px; background: var(--encre); }
+.rule-tabac { height: 1px; width: 32px; background: var(--tabac); }
+
+.seal {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--tabac);
+  vertical-align: middle;
+}
+
+.seal-s { width: 5px; height: 5px; }
+.seal-l { width: 10px; height: 10px; }
+
+/* Photo placeholders — quiet stone gradients */
+.photo {
+  background:
+    linear-gradient(155deg, #E8E3D8 0%, #D2C9B8 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 25% 15%, rgba(255,255,255,0.25), transparent 55%),
+    radial-gradient(ellipse at 75% 85%, rgba(10,10,10,0.08), transparent 55%);
+  pointer-events: none;
+}
+
+.photo-portrait { aspect-ratio: 3/4; }
+.photo-square { aspect-ratio: 1; }
+.photo-wide { aspect-ratio: 3/2; }
+
+/* Plate header — archival bar */
+.plate {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-72);
+  border-top: 1px solid var(--ink-22);
+  border-bottom: 1px solid var(--ink-22);
+}
+
+/* Tab bar at bottom */
+.tabbar {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 20px 28px;
+  border-top: 1px solid var(--ink-12);
+  background: var(--papier);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-38);
+}
+
+.tab.active { color: var(--encre); }
+.tab-icon { font-family: var(--f-display); font-size: 20px; line-height: 1; }
+
+/* Progress dots — sparingly */
+.dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  padding: 8px 0 16px;
+}
+
+.dot { width: 20px; height: 1px; background: var(--ink-22); }
+.dot.on { background: var(--encre); }
+
+/* Info row — key/value */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.row:last-child { border-bottom: none; }
+
+/* Card — used sparingly, only when real containment needed */
+.card {
+  padding: var(--s5);
+  background: var(--creme);
+}
+
+.card-papier { background: var(--papier); border: 1px solid var(--ink-12); }
+.card-ink    { background: var(--encre); color: var(--papier); }
+.card-ink .serif, .card-ink .display { color: var(--papier); }
+.card-ink .it { color: var(--paper-72); }
+.card-ink .label { color: var(--paper-55); }
+
+/* Center stack — for moment screens */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+  padding: var(--s8) var(--s5);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   THE LIVE SESSION — the hero
+   ════════════════════════════════════════════════════════════════════ */
+
+.live {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #0a0906;
+}
+
+/* The boutique atmosphere — warm, dim, hand-lit */
+.live::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, #3a3228 0%, #1a1612 45%, #0a0906 85%);
+}
+
+.live::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 70%, rgba(139,111,71,0.20), transparent 40%),
+    radial-gradient(circle at 75% 25%, rgba(245,242,236,0.08), transparent 50%),
+    linear-gradient(to bottom, rgba(10,10,10,0) 50%, rgba(10,10,10,0.5) 100%);
+}
+
+.live-badge {
+  position: absolute;
+  top: 66px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  z-index: 3;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--signal);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(184,74,50,0.5);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.live-badge-t {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.36em;
+  color: var(--papier);
+  text-transform: uppercase;
+}
+
+.live-timer {
+  position: absolute;
+  top: 62px;
+  right: 22px;
+  text-align: right;
+  z-index: 3;
+}
+
+.live-timer-n {
+  font-family: var(--f-mono);
+  font-size: 15px;
+  color: var(--papier);
+  letter-spacing: 0.1em;
+  font-weight: 400;
+}
+
+.live-timer-r {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  color: var(--paper-55);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.live-pro {
+  position: absolute;
+  top: 108px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 3;
+}
+
+.live-pro-av {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--os), var(--creme));
+}
+
+.live-pro-n {
+  font-family: var(--f-display);
+  font-size: 14px;
+  color: var(--papier);
+  letter-spacing: 0.02em;
+}
+
+/* Item card — floats on the live feed */
+.item-card {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 208px;
+  background: var(--papier);
+  z-index: 4;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+  padding: 20px;
+}
+
+.item-head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.item-photo {
+  width: 88px;
+  height: 112px;
+  background: linear-gradient(155deg, #E8E3D8, #C8BEA8);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.item-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.3), transparent 60%);
+}
+
+.item-info { flex: 1; padding-top: 2px; }
+
+.actions {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 124px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  z-index: 4;
+}
+
+.act {
+  padding: 17px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  font-weight: 400;
+}
+
+.act-yes {
+  background: var(--papier);
+  color: var(--encre);
+}
+
+.act-no {
+  background: transparent;
+  color: var(--papier);
+  border: 1px solid var(--paper-55);
+}
+
+/* Tray of approved items */
+.tray {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10,9,6,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 14px 22px 26px;
+  z-index: 3;
+  border-top: 1px solid rgba(245,242,236,0.08);
+}
+
+.tray-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.tray-items {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.tray-it {
+  width: 40px;
+  height: 54px;
+  background: linear-gradient(155deg, #E8E3D8, #C8BEA8);
+  flex-shrink: 0;
+}
+
+.tray-it.passed { opacity: 0.25; filter: grayscale(1); }
+
+/* ════════════════════════════════════════════════════════════════════
+   CHAT — three modes, one thread, distinguished by labels
+   ════════════════════════════════════════════════════════════════════ */
+
+.chat-sec {
+  text-align: center;
+  padding: 24px 0 14px;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-55);
+  position: relative;
+}
+
+.chat-sec::before, .chat-sec::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 32px;
+  height: 1px;
+  background: var(--ink-22);
+}
+
+.chat-sec::before { left: 20px; }
+.chat-sec::after { right: 20px; }
+
+.bubble {
+  max-width: 78%;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-family: var(--f-serif);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.b-them {
+  background: var(--creme);
+  color: var(--encre);
+  align-self: flex-start;
+}
+
+.b-me {
+  background: var(--encre);
+  color: var(--papier);
+  align-self: flex-end;
+  margin-left: auto;
+}
+
+.b-sys {
+  background: transparent;
+  padding: 10px 16px;
+  border: 1px solid var(--ink-22);
+  align-self: center;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-72);
+  text-align: center;
+  max-width: 88%;
+}
+
+.b-time {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.24em;
+  color: var(--ink-38);
+  margin: 6px 4px 4px;
+  text-transform: uppercase;
+}
+
+.chat-in {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0 20px;
+  border-top: 1px solid var(--ink-12);
+  margin-top: auto;
+}
+
+.chat-in input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--encre);
+  outline: none;
+  padding: 6px 0;
+}
+
+.chat-in input::placeholder { color: var(--ink-38); }
+
+/* Tag — for statuses, tiers */
+.tag {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border: 1px solid var(--ink-22);
+  color: var(--ink-72);
+}
+
+.tag-ink { background: var(--encre); color: var(--papier); border-color: var(--encre); }
+.tag-tabac { border-color: var(--tabac); color: var(--tabac); }
+.tag-signal { border-color: var(--signal); color: var(--signal); }
+
+/* Avatar */
+.av {
+  background: linear-gradient(135deg, var(--os), var(--creme));
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Large number — the archival anchor */
+.archive-n {
+  font-family: var(--f-display);
+  font-size: 96px;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: 0.01em;
+  color: var(--encre);
+}
+
+/* RTL */
+body[dir="rtl"] .topnav { flex-direction: row-reverse; }
+body[dir="rtl"] .sb-bar { flex-direction: row-reverse; }
+body[dir="rtl"] .b-me { align-self: flex-start; margin-left: 0; margin-right: auto; }
+body[dir="rtl"] .b-them { align-self: flex-end; }
+
+</style>
+</head>
+<body dir="ltr">
+
+<div class="shell">
+
+  <!-- ══════════════ SIDEBAR ══════════════ -->
+  <aside class="sidebar">
+    <div class="sb-title">MAISON</div>
+    <div class="sb-sub">Feature 4 · L'Atelier</div>
+    <div class="sb-rule-tabac"></div>
+
+    <div class="sb-tabs">
+      <button class="sb-tab active" onclick="showApp('client')">Client</button>
+      <button class="sb-tab" onclick="showApp('pro')">Pro</button>
+    </div>
+
+    <div class="sb-langs">
+      <button class="sb-lang active" onclick="setLang('en')">EN</button>
+      <button class="sb-lang" onclick="setLang('fr')">FR</button>
+      <button class="sb-lang" onclick="setLang('de')">DE</button>
+      <button class="sb-lang" onclick="setLang('ar')">AR</button>
+    </div>
+
+    <div id="index"></div>
+
+    <div class="sb-foot">
+      <div><span class="sb-seal"></span>Archivum Privatum</div>
+      <div style="margin-top:4px;">Zürich · MMXXVI</div>
+    </div>
+  </aside>
+
+  <!-- ══════════════ STAGE ══════════════ -->
+  <main class="stage">
+    <div class="stage-cap">
+      <span class="stage-cap-num" id="capNum">1.01</span>
+      <span class="stage-cap-rule"></span>
+      <span id="capTitle">Welcome</span>
+    </div>
+
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="sb-bar" id="statusBar">
+          <span>9:41</span>
+          <div class="sb-bar-r"><span>·····</span><span>􀟜</span><span>96</span></div>
+        </div>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     CLIENT APP · 20 SCREENS
+     Feature 4 journey, refined per every decision made
+     ════════════════════════════════════════════════════════════════════ -->
+
+<!-- ─── 1.01 · WELCOME ─── -->
+<div class="scr active" id="c_1_01">
+  <div class="body" style="justify-content:flex-end; padding-top: 120px;">
+    <div>
+      <div class="label label-tabac" data-i18n="c101.k">By invitation only</div>
+      <div class="display d-xxl mt4" data-i18n="c101.h" style="margin-top:20px;">Bonsoir,<br>Madame.</div>
+      <div class="rule-tabac mt5"></div>
+      <div class="it-l mt5" style="max-width: 270px;" data-i18n="c101.s">An atelier. Live. Delivered.</div>
+    </div>
+    <div style="margin-top: auto; padding-bottom: 8px;">
+      <button class="btn btn-ink" data-i18n="c101.b1">Enter Maison</button>
+      <div style="text-align:center; margin-top: 16px;">
+        <span class="btn-text" style="font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-55); cursor:pointer;" data-i18n="c101.b2">I have an invitation code</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.02 · CONSENT — Wave-1 + transcript policy ─── -->
+<div class="scr" id="c_1_02">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="c102.t">Consent</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div class="dots">
+      <div class="dot on"></div>
+      <div class="dot on"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <div class="mt5">
+      <div class="display d-l" data-i18n="c102.h">Quietly kept.</div>
+      <div class="it mt3" data-i18n="c102.s">A few things to agree, so your fashionista can serve you well.</div>
+    </div>
+
+    <div class="mt7">
+      <div class="label" data-i18n="c102.l1">Your dossier</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="serif mt3" data-i18n="c102.v1">We keep a private record of your sizes, preferences, and sessions. You see everything. Edit or delete any line, any time.</div>
+    </div>
+
+    <div class="mt6">
+      <div class="label" data-i18n="c102.l2">Your sessions</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="serif mt3" data-i18n="c102.v2">Transcribed for quality. Audio is not retained. Video is never recorded.</div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px;">
+      <button class="btn btn-ink" data-i18n="c102.b">I agree, continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.03 · READY — onboarding done ─── -->
+<div class="scr" id="c_1_03">
+  <div class="body" style="padding: 0;">
+    <div class="center">
+      <div class="seal-l mb5"></div>
+      <div class="label label-tabac mb4" data-i18n="c103.k">Welcome, Madame</div>
+      <div class="display d-xl" data-i18n="c103.h">Véronique.</div>
+      <div class="rule-short mt5" style="margin: 24px auto;"></div>
+      <div class="it-l" style="max-width: 280px;" data-i18n="c103.s">Your atelier awaits in Zürich.</div>
+      <div class="mono-s mt7" style="color: var(--ink-55); letter-spacing: 0.28em;" data-i18n="c103.n">N° 00471</div>
+    </div>
+    <div style="padding: 0 24px 24px;">
+      <button class="btn btn-ink" data-i18n="c103.b">Browse the atelier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.10 · ATELIER · BROWSE ─── -->
+<div class="scr" id="c_1_10">
+  <div class="topnav">
+    <span class="nav-btn">☰</span>
+    <span class="nav-title" data-i18n="c110.t">L'Atelier</span>
+    <span class="nav-btn" style="font-size:14px;">⊙</span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="label label-tabac" data-i18n="c110.k">Tonight in Zürich</div>
+      <div class="display d-l mt3" data-i18n="c110.h">Six, available.</div>
+    </div>
+
+    <div class="mt6">
+      <!-- Fashionista 1 -->
+      <div style="display:flex; gap:16px; padding: 20px 0; border-top: 1px solid var(--encre); cursor: pointer;">
+        <div class="photo photo-portrait" style="width: 76px; flex-shrink: 0;"></div>
+        <div style="flex:1;">
+          <div class="mono-s" style="color: var(--ink-55);">SENIOR</div>
+          <div class="display d-m mt1">Camille Bertrand</div>
+          <div class="it-s mt2" data-i18n="c110.f1.s">Quiet luxury · Cucinelli · The Row</div>
+          <div style="margin-top: 14px; display:flex; align-items: baseline; justify-content: space-between;">
+            <span class="mono-s label-ink" style="letter-spacing: 0.22em;">CHF 4 / MIN</span>
+            <span class="label-s label-tabac" data-i18n="c110.f1.a">AVAILABLE NOW</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fashionista 2 -->
+      <div style="display:flex; gap:16px; padding: 20px 0; border-top: 1px solid var(--ink-22); cursor: pointer;">
+        <div class="photo photo-portrait" style="width: 76px; flex-shrink: 0;"></div>
+        <div style="flex:1;">
+          <div class="mono-s" style="color: var(--ink-55);">SENIOR</div>
+          <div class="display d-m mt1">Antoine Dubois</div>
+          <div class="it-s mt2" data-i18n="c110.f2.s">Evening · Saint Laurent · Valentino</div>
+          <div style="margin-top: 14px; display:flex; align-items: baseline; justify-content: space-between;">
+            <span class="mono-s label-ink" style="letter-spacing: 0.22em;">CHF 6 / MIN</span>
+            <span class="label-s" style="color: var(--ink-55);" data-i18n="c110.f2.a">NEXT · 21:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fashionista 3 -->
+      <div style="display:flex; gap:16px; padding: 20px 0; border-top: 1px solid var(--ink-22); cursor: pointer;">
+        <div class="photo photo-portrait" style="width: 76px; flex-shrink: 0;"></div>
+        <div style="flex:1;">
+          <div class="mono-s" style="color: var(--tabac);">BY REQUEST</div>
+          <div class="display d-m mt1">Ines von Werder</div>
+          <div class="it-s mt2" data-i18n="c110.f3.s">Haute couture · Chanel · Hermès</div>
+          <div style="margin-top: 14px; display:flex; align-items: baseline; justify-content: space-between;">
+            <span class="mono-s label-ink" style="letter-spacing: 0.22em;">CHF 8 / MIN</span>
+            <span class="label-s" style="color: var(--ink-55);" data-i18n="c110.f3.a">TOMORROW · 11:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fashionista 4 -->
+      <div style="display:flex; gap:16px; padding: 20px 0; border-top: 1px solid var(--ink-22); border-bottom: 1px solid var(--ink-22); cursor: pointer;">
+        <div class="photo photo-portrait" style="width: 76px; flex-shrink: 0;"></div>
+        <div style="flex:1;">
+          <div class="mono-s" style="color: var(--ink-55);">STANDARD</div>
+          <div class="display d-m mt1">Lucia Mancini</div>
+          <div class="it-s mt2" data-i18n="c110.f4.s">Tailoring · Loro Piana</div>
+          <div style="margin-top: 14px; display:flex; align-items: baseline; justify-content: space-between;">
+            <span class="mono-s label-ink" style="letter-spacing: 0.22em;">CHF 4 / MIN</span>
+            <span class="label-s" style="color: var(--ink-55);" data-i18n="c110.f4.a">NEXT · 22:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 80px;"></div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tab active"><span class="tab-icon">※</span><span data-i18n="tab.c1">Atelier</span></div>
+    <div class="tab"><span class="tab-icon">◇</span><span data-i18n="tab.c2">Dossier</span></div>
+    <div class="tab"><span class="tab-icon">▭</span><span data-i18n="tab.c3">Chats</span></div>
+    <div class="tab"><span class="tab-icon">○</span><span data-i18n="tab.c4">House</span></div>
+  </div>
+</div>
+
+<!-- ─── 1.11 · FASHIONISTA PROFILE ─── -->
+<div class="scr" id="c_1_11">
+  <div class="body edge" style="overflow-y: auto;">
+    <!-- Hero photo -->
+    <div class="photo" style="height: 420px; position: relative;">
+      <div style="position: absolute; top: 16px; left: 20px; z-index: 2;">
+        <div style="width: 36px; height: 36px; background: rgba(245,242,236,0.9); display: flex; align-items: center; justify-content: center; font-family: var(--f-mono); font-size: 16px; cursor: pointer;">←</div>
+      </div>
+      <div style="position: absolute; top: 16px; right: 20px; z-index: 2;">
+        <div style="width: 36px; height: 36px; background: rgba(245,242,236,0.9); display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 16px; cursor: pointer;">♡</div>
+      </div>
+    </div>
+
+    <div style="padding: 28px 24px 0;">
+      <div class="label label-tabac" data-i18n="c111.k">Senior Fashionista</div>
+      <div class="display d-xl mt3">Camille Bertrand.</div>
+      <div class="rule-tabac mt4"></div>
+      <div class="it-l mt4" data-i18n="c111.bio">Nine years at Bahnhofstrasse. An eye for the piece that lasts ten years.</div>
+
+      <div class="mt6">
+        <div class="row">
+          <span class="label" data-i18n="c111.l1">Speciality</span>
+          <span class="it" data-i18n="c111.v1">Quiet luxury</span>
+        </div>
+        <div class="row">
+          <span class="label" data-i18n="c111.l2">Languages</span>
+          <span class="it">FR · EN · DE · IT</span>
+        </div>
+        <div class="row">
+          <span class="label" data-i18n="c111.l3">Boutiques</span>
+          <span class="it" data-i18n="c111.v3">Cucinelli · The Row · Loro Piana</span>
+        </div>
+        <div class="row">
+          <span class="label" data-i18n="c111.l4">Rate</span>
+          <span class="display d-s">CHF 4 / min</span>
+        </div>
+      </div>
+
+      <div class="mt6">
+        <div class="label" data-i18n="c111.l5">Tonight's availability</div>
+        <div class="rule-tabac mt2"></div>
+        <div style="display:flex; gap:8px; margin-top: 14px; flex-wrap: wrap;">
+          <div class="tag tag-ink">19:00</div>
+          <div class="tag">20:00</div>
+          <div class="tag">21:00</div>
+          <div class="tag">22:00</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding: 32px 24px 24px;">
+      <button class="btn btn-ink" data-i18n="c111.b">Book a session — CHF 150</button>
+      <div class="it-s mt3" style="text-align:center;" data-i18n="c111.fine">Booking fee credited against the final bill.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.12 · BOOK · WAVE-2 INTAKE ─── -->
+<div class="scr" id="c_1_12">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="c112.t">With Camille</span>
+    <span class="nav-btn">×</span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="label label-tabac" data-i18n="c112.k">The brief</div>
+      <div class="display d-l mt3" data-i18n="c112.h">What do you need?</div>
+      <div class="it mt3" data-i18n="c112.s">The more she knows beforehand, the less you talk about it tonight.</div>
+    </div>
+
+    <div class="field">
+      <div class="field-l" data-i18n="c112.l1">Occasion</div>
+      <input class="input" value="Gala — Geneva" />
+    </div>
+
+    <div class="field">
+      <div class="field-l" data-i18n="c112.l2">When</div>
+      <input class="input" value="Thursday, 24 April · 19:00" />
+    </div>
+
+    <div class="field">
+      <div class="field-l" data-i18n="c112.l3">Budget tonight</div>
+      <input class="input" value="CHF 3,000 – 5,000" />
+    </div>
+
+    <div class="field">
+      <div class="field-l" data-i18n="c112.l4">Anything to avoid</div>
+      <input class="input" value="Yellow, logos, fitted waist" />
+    </div>
+
+    <div style="margin-top: auto; padding-top: 40px;">
+      <button class="btn btn-ink" data-i18n="c112.b">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.13 · CONFIRM & PAY ─── -->
+<div class="scr" id="c_1_13">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="c113.t">Confirm</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="display d-l" data-i18n="c113.h">One session.<br>One fee.</div>
+    </div>
+
+    <div class="mt6">
+      <div class="plate">
+        <span data-i18n="c113.p">SESSION N° 042</span>
+        <span>24 · IV · MMXXVI</span>
+      </div>
+      <div class="mt4">
+        <div class="display d-m">Camille B. · 60 min</div>
+        <div class="it mt2" data-i18n="c113.sub">Bahnhofstrasse · Thursday · 19:00</div>
+      </div>
+    </div>
+
+    <div class="mt6">
+      <div class="row">
+        <span class="serif" data-i18n="c113.r1">Booking fee</span>
+        <span class="mono-l">CHF 150</span>
+      </div>
+      <div class="row">
+        <span class="serif-s" data-i18n="c113.r2">Session rate</span>
+        <span class="it-s" data-i18n="c113.r2v">CHF 4 / min · billed at end</span>
+      </div>
+      <div class="row">
+        <span class="serif-s" data-i18n="c113.r3">Merchandise</span>
+        <span class="it-s" data-i18n="c113.r3v">Approved items only</span>
+      </div>
+    </div>
+
+    <div class="mt6">
+      <div class="label mb3" data-i18n="c113.pay">Payment</div>
+      <div style="padding: 16px 0; border-top: 1px solid var(--ink-22); border-bottom: 1px solid var(--ink-22); display: flex; align-items: center; justify-content: space-between;">
+        <div>
+          <div class="serif">Visa · •••• 4412</div>
+          <div class="it-s" data-i18n="c113.payv">Default card</div>
+        </div>
+        <span class="label label-tabac" style="cursor: pointer;" data-i18n="c113.paych">CHANGE</span>
+      </div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px;">
+      <button class="btn btn-ink" data-i18n="c113.b">Confirm · CHF 150</button>
+      <div class="it-s mt3" style="text-align: center;" data-i18n="c113.fine">Session and merchandise settled after the session.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.14 · CONFIRMED ─── -->
+<div class="scr" id="c_1_14">
+  <div class="body" style="padding: 0;">
+    <div class="center">
+      <div class="seal seal-l mb5"></div>
+      <div class="label label-tabac mb5" data-i18n="c114.k">Confirmed</div>
+      <div class="display d-xxl" data-i18n="c114.h">Thursday,<br>19:00.</div>
+      <div class="rule-short" style="margin: 24px auto;"></div>
+      <div class="it-l mt3" style="max-width: 260px;" data-i18n="c114.s">Camille will write to you shortly.</div>
+      <div class="mono-s mt8" style="color: var(--ink-55); letter-spacing: 0.28em;">N° 00471 · SESSION 042</div>
+    </div>
+    <div style="padding: 0 24px 24px;">
+      <button class="btn btn-ink" data-i18n="c114.b1">Open the thread</button>
+      <div style="margin-top: 16px; text-align: center;">
+        <span class="label label-tabac" style="cursor: pointer;" data-i18n="c114.b2">ADD TO CALENDAR</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.15 · PRE-SESSION CHAT ─── -->
+<div class="scr" id="c_1_15">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <div style="text-align: center;">
+      <div class="serif" style="font-size: 14px;">Camille B.</div>
+      <div class="mono-s mt1" style="color: var(--tabac); letter-spacing: 0.22em;" data-i18n="c115.sub">TONIGHT · 19:00</div>
+    </div>
+    <span class="nav-btn" style="font-size: 14px;">⋯</span>
+  </div>
+
+  <div class="body" style="padding: 0 24px 0;">
+    <div style="flex: 1; display: flex; flex-direction: column;">
+
+      <div class="chat-sec" data-i18n="c115.s1">Session booked · 18 April</div>
+
+      <div class="b-sys bubble" data-i18n="c115.sys">Thursday 24 April · 19:00 · 60 min with Camille B.</div>
+
+      <div class="b-time mt3" style="align-self: flex-start;">18.04 · 20:14</div>
+
+      <div class="bubble b-them" data-i18n="c115.b1">Bonsoir Madame. Black tie in Geneva — I assume?</div>
+
+      <div class="bubble b-me" data-i18n="c115.b2">Yes. My husband in navy, I coordinate softly — not matching.</div>
+
+      <div class="bubble b-them" data-i18n="c115.b3">Understood. I'll walk Cucinelli first for the silhouette, then The Row for the coat. Brands to avoid?</div>
+
+      <div class="bubble b-me" data-i18n="c115.b4">Not Khaite — cuts don't work on me. Budget 3–5k.</div>
+
+      <div class="bubble b-them" data-i18n="c115.b5">Noted. À jeudi, Madame.</div>
+    </div>
+
+    <div class="chat-in">
+      <input placeholder="Write a message…" />
+      <span class="label label-tabac" style="cursor: pointer;" data-i18n="c115.send">SEND</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.20 · SESSION PREP ─── -->
+<div class="scr" id="c_1_20">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="c120.t">Before we begin</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="label label-tabac" data-i18n="c120.k">Starting in 8 min</div>
+      <div class="display d-l mt3" data-i18n="c120.h">Are we quiet?</div>
+    </div>
+
+    <div class="mt6">
+      <div class="row">
+        <span class="serif" data-i18n="c120.r1">Microphone</span>
+        <span class="label label-tabac">READY</span>
+      </div>
+      <div class="row">
+        <span class="serif" data-i18n="c120.r2">Connection</span>
+        <span class="label label-tabac">STRONG</span>
+      </div>
+      <div class="row">
+        <span class="serif" data-i18n="c120.r3">Payment</span>
+        <span class="label label-tabac">READY</span>
+      </div>
+    </div>
+
+    <div class="mt7">
+      <div class="label" data-i18n="c120.l">A quiet reminder</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="it mt3" data-i18n="c120.note">Sessions are transcribed for quality. Audio is not retained. Video is never recorded.</div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px;">
+      <button class="btn btn-ink" data-i18n="c120.b">Enter the session</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.21 · LIVE — PRESENTING ─── -->
+<div class="scr" id="c_1_21">
+  <div class="live">
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      <span class="live-badge-t" data-i18n="c121.live">LIVE</span>
+    </div>
+
+    <div class="live-timer">
+      <div class="live-timer-n">00:24:18</div>
+      <div class="live-timer-r" data-i18n="c121.rate">CHF 4 / MIN</div>
+    </div>
+
+    <div class="live-pro">
+      <div class="live-pro-av"></div>
+      <span class="live-pro-n">Camille B.</span>
+    </div>
+
+    <div class="item-card">
+      <div class="item-head">
+        <div class="item-photo"></div>
+        <div class="item-info">
+          <div class="mono-s" style="color: var(--ink-55); letter-spacing: 0.22em;">BRUNELLO CUCINELLI</div>
+          <div class="display d-s mt2" data-i18n="c121.item">Silk midi dress,<br>obsidian</div>
+          <div class="it-s mt2">Size 38 · Cashmere-silk</div>
+          <div class="rule mt3" style="width: 32px; background: var(--tabac);"></div>
+          <div class="mono mt3">CHF 2,180</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="act act-no" data-i18n="c121.pass">✕  Pass</button>
+      <button class="act act-yes" data-i18n="c121.yes">◇  Approve</button>
+    </div>
+
+    <div class="tray">
+      <div class="tray-head">
+        <span class="mono-s" style="color: var(--paper-55); letter-spacing: 0.22em;" data-i18n="c121.tray">APPROVED · 3 · PASSED · 2</span>
+        <span class="mono-s" style="color: var(--paper-85);">CHF 4,840</span>
+      </div>
+      <div class="tray-items">
+        <div class="tray-it"></div>
+        <div class="tray-it"></div>
+        <div class="tray-it"></div>
+        <div class="tray-it passed"></div>
+        <div class="tray-it passed"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.22 · LIVE — CHAT ─── -->
+<div class="scr" id="c_1_22">
+  <div class="live" style="background: #0a0906;">
+    <div style="position: absolute; inset: 0; opacity: 0.4; background: radial-gradient(ellipse at 50% 40%, #3a3228, #0a0906 70%);"></div>
+
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      <span class="live-badge-t">LIVE</span>
+    </div>
+    <div class="live-timer">
+      <div class="live-timer-n">00:32:04</div>
+      <div class="live-timer-r">CHF 4 / MIN</div>
+    </div>
+
+    <div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 120px 22px 200px; z-index: 5; gap: 8px;">
+      <div class="bubble" style="background: rgba(245,242,236,0.95); color: var(--encre); max-width: 78%; align-self: flex-start;" data-i18n="c122.b1">Showing you the label — see the composition here.</div>
+      <div class="bubble" style="background: rgba(10,10,10,0.8); color: var(--papier); max-width: 78%; align-self: flex-end;" data-i18n="c122.b2">Photo of the back, please?</div>
+      <div class="bubble" style="background: rgba(245,242,236,0.95); color: var(--encre); max-width: 78%; align-self: flex-start;" data-i18n="c122.b3">Coming now.</div>
+    </div>
+
+    <div class="tray">
+      <div class="tray-head">
+        <span class="mono-s" style="color: var(--paper-55); letter-spacing: 0.22em;">APPROVED · 3</span>
+        <span class="mono-s" style="color: var(--paper-85);">CHF 4,840</span>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center; margin-top: 12px;">
+        <input placeholder="Quiet message…" style="flex:1; background: transparent; border: none; border-bottom: 1px solid rgba(245,242,236,0.22); padding: 6px 0; color: var(--papier); font-family: var(--f-serif); font-style: italic; font-weight: 300; font-size: 14px; outline: none;"/>
+        <span class="label" style="color: var(--paper-85); cursor: pointer;" data-i18n="c122.send">SEND</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.23 · LIVE — CLOSING ─── -->
+<div class="scr" id="c_1_23">
+  <div class="topnav">
+    <span style="width:32px;"></span>
+    <span class="nav-title" data-i18n="c123.t">Closing · 54 min</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="display d-l" data-i18n="c123.h">Your selection.</div>
+    </div>
+
+    <div class="mt6">
+      <!-- Item 1 -->
+      <div style="display: flex; gap: 14px; padding: 18px 0; border-top: 1px solid var(--ink-22);">
+        <div class="photo" style="width: 54px; height: 68px;"></div>
+        <div style="flex: 1;">
+          <div class="mono-s" style="color: var(--ink-55); letter-spacing: 0.2em;">BRUNELLO CUCINELLI</div>
+          <div class="serif mt1" data-i18n="c123.i1">Silk midi dress · 38</div>
+        </div>
+        <span class="mono">CHF 2,180</span>
+      </div>
+      <!-- Item 2 -->
+      <div style="display: flex; gap: 14px; padding: 18px 0; border-top: 1px solid var(--ink-22);">
+        <div class="photo" style="width: 54px; height: 68px;"></div>
+        <div style="flex: 1;">
+          <div class="mono-s" style="color: var(--ink-55); letter-spacing: 0.2em;">THE ROW</div>
+          <div class="serif mt1" data-i18n="c123.i2">Evening coat · S</div>
+        </div>
+        <span class="mono">CHF 1,940</span>
+      </div>
+      <!-- Item 3 -->
+      <div style="display: flex; gap: 14px; padding: 18px 0; border-top: 1px solid var(--ink-22); border-bottom: 1px solid var(--ink-22);">
+        <div class="photo" style="width: 54px; height: 68px;"></div>
+        <div style="flex: 1;">
+          <div class="mono-s" style="color: var(--ink-55); letter-spacing: 0.2em;">AQUAZZURA</div>
+          <div class="serif mt1" data-i18n="c123.i3">Satin pumps · 37</div>
+        </div>
+        <span class="mono">CHF 720</span>
+      </div>
+    </div>
+
+    <div class="mt6">
+      <div class="row">
+        <span class="label" data-i18n="c123.r1">Merchandise</span>
+        <span class="mono-l">CHF 4,840</span>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="c123.r2">Session · 54 min</span>
+        <span class="mono-l">CHF 216</span>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="c123.r3">Booking credit</span>
+        <span class="mono-l" style="color: var(--tabac);">– CHF 150</span>
+      </div>
+    </div>
+
+    <div class="mt5" style="padding-top: 16px; border-top: 1px solid var(--encre); display: flex; justify-content: space-between; align-items: baseline;">
+      <span class="display d-m" data-i18n="c123.total">Total</span>
+      <span class="display d-m">CHF 4,906</span>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px;">
+      <button class="btn btn-ink" data-i18n="c123.b">Confirm & dispatch</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.30 · DELIVERY ─── -->
+<div class="scr" id="c_1_30">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="c130.t">Your delivery</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="label label-tabac" data-i18n="c130.k">On its way</div>
+      <div class="display d-xl mt3" data-i18n="c130.h">Arriving<br>by 20:15.</div>
+      <div class="it mt4" data-i18n="c130.s">Miguel is collecting your three pieces from Bahnhofstrasse 42.</div>
+    </div>
+
+    <!-- Courier card -->
+    <div class="mt6" style="padding: 24px 0; border-top: 1px solid var(--ink-22); border-bottom: 1px solid var(--ink-22);">
+      <div style="display: flex; gap: 14px; align-items: center;">
+        <div class="av" style="width: 48px; height: 48px;"></div>
+        <div style="flex: 1;">
+          <div class="serif">Miguel · Stuart</div>
+          <div class="it-s mt1" data-i18n="c130.van">Van ZH 442 981</div>
+        </div>
+        <span class="label label-tabac" style="cursor: pointer;" data-i18n="c130.msg">MESSAGE</span>
+      </div>
+    </div>
+
+    <!-- Path -->
+    <div class="mt6">
+      <div class="plate">
+        <span data-i18n="c130.p">ITINERARY</span>
+        <span>LIVE</span>
+      </div>
+
+      <div style="display:flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--ink-12); position: relative;">
+        <div style="width: 8px; height: 8px; background: var(--tabac); margin-top: 6px;"></div>
+        <div style="flex:1;">
+          <div class="label" data-i18n="c130.from">Pickup</div>
+          <div class="serif mt1">Bahnhofstrasse 42</div>
+        </div>
+        <div class="it-s" data-i18n="c130.picked">19:58 · DONE</div>
+      </div>
+
+      <div style="display:flex; gap: 20px; padding: 20px 0;">
+        <div style="width: 8px; height: 8px; border: 1px solid var(--encre); margin-top: 6px;"></div>
+        <div style="flex:1;">
+          <div class="label" data-i18n="c130.to">Delivery</div>
+          <div class="serif mt1" data-i18n="c130.to.v">Seefeld — your residence</div>
+        </div>
+        <div class="it-s">20:15</div>
+      </div>
+    </div>
+
+    <div class="mt4">
+      <span class="label label-tabac" style="cursor: pointer;" data-i18n="c130.chg">→  CHANGE DESTINATION</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.31 · DELIVERED ─── -->
+<div class="scr" id="c_1_31">
+  <div class="body" style="padding: 0;">
+    <div class="center">
+      <div class="seal seal-l mb5"></div>
+      <div class="label label-tabac mb5" data-i18n="c131.k">Delivered · 20:11</div>
+      <div class="display d-xl" data-i18n="c131.h">At your door.</div>
+      <div class="rule-short" style="margin: 24px auto;"></div>
+      <div class="it-l mt3" style="max-width: 280px;" data-i18n="c131.s">Three pieces. Try them in peace. Camille will check in tomorrow.</div>
+    </div>
+    <div style="padding: 0 24px 24px;">
+      <button class="btn btn-ink" data-i18n="c131.b1">View receipt</button>
+      <div style="margin-top: 16px; text-align: center;">
+        <span class="label label-tabac" style="cursor: pointer;" data-i18n="c131.b2">A WORD TO CAMILLE</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.32 · POST-SESSION CHAT ─── -->
+<div class="scr" id="c_1_32">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <div style="text-align: center;">
+      <div class="serif" style="font-size: 14px;">Camille B.</div>
+      <div class="mono-s mt1" style="color: var(--tabac); letter-spacing: 0.22em;" data-i18n="c132.sub">FOLLOW-UP · 12 DAYS</div>
+    </div>
+    <span class="nav-btn" style="font-size: 14px;">⋯</span>
+  </div>
+
+  <div class="body" style="padding: 0 24px 0;">
+    <div style="flex: 1; display: flex; flex-direction: column;">
+      <div class="chat-sec" data-i18n="c132.s">Delivery · 22 April</div>
+      <div class="b-sys bubble" data-i18n="c132.sys">Three pieces delivered to Seefeld · 20:11</div>
+
+      <div class="b-time mt3" style="align-self: flex-start;">22.04 · 09:42</div>
+      <div class="bubble b-them" data-i18n="c132.b1">Bonjour Madame. How did the evening go?</div>
+      <div class="bubble b-me" data-i18n="c132.b2">The dress is perfect. The coat — tight at the shoulder.</div>
+      <div class="bubble b-them" data-i18n="c132.b3">I expected it. I'll exchange for the next size; courier Thursday.</div>
+      <div class="bubble b-me" data-i18n="c132.b4">Thank you. Also — a coat for Milano in November. Camel cashmere.</div>
+      <div class="bubble b-them" data-i18n="c132.b5">Noted. I'll come back in October.</div>
+    </div>
+
+    <div class="chat-in">
+      <input placeholder="Write a message…" />
+      <span class="label label-tabac" style="cursor: pointer;">SEND</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.33 · YOUR DOSSIER ─── -->
+<div class="scr" id="c_1_33">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="c133.t">Your dossier</span>
+    <span class="nav-btn" style="font-size: 14px;">⊙</span>
+  </div>
+
+  <div class="body">
+    <div class="plate">
+      <span data-i18n="c133.p">ARCHIVUM PRIVATUM</span>
+      <span>N° 00471</span>
+    </div>
+
+    <div class="mt5">
+      <div class="archive-n">471</div>
+      <div class="display d-l mt3" style="text-align: center;">Madame V. L.</div>
+      <div class="mono-s mt2" style="color: var(--ink-55); text-align: center; letter-spacing: 0.28em;" data-i18n="c133.since">MEMBER · APRIL MMXXVI</div>
+    </div>
+
+    <div class="mt7">
+      <div class="label" data-i18n="c133.s1">At a glance</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="it-l mt4" data-i18n="c133.g">Classic-leaning, quiet luxury, understated. Values time above all.</div>
+    </div>
+
+    <div class="mt6">
+      <div class="label" data-i18n="c133.s2">Hard facts</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="mt4">
+        <div class="row"><span class="label-s label" data-i18n="c133.f1">Sizes</span><span class="it">IT 40 · FR 38 · 37</span></div>
+        <div class="row"><span class="label-s label" data-i18n="c133.f2">Budget</span><span class="it">CHF 2,000 – 10,000</span></div>
+        <div class="row"><span class="label-s label" data-i18n="c133.f3">Fits well</span><span class="it">Cucinelli · The Row</span></div>
+        <div class="row"><span class="label-s label" data-i18n="c133.f4">Avoid</span><span class="it">Logos · yellow · Khaite</span></div>
+      </div>
+    </div>
+
+    <div class="mt6">
+      <div class="label" data-i18n="c133.s3">Open loops</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="mt4" style="display: flex; gap: 12px; align-items: flex-start;">
+        <div class="seal-s" style="margin-top: 8px;"></div>
+        <div class="it" data-i18n="c133.l1">Coat for Milano · November · light cashmere, camel</div>
+      </div>
+      <div class="mt3" style="display: flex; gap: 12px; align-items: flex-start;">
+        <div class="seal-s" style="margin-top: 8px;"></div>
+        <div class="it" data-i18n="c133.l2">Gift for Sofia's 16th · May</div>
+      </div>
+    </div>
+
+    <div style="height: 40px;"></div>
+  </div>
+</div>
+
+<!-- ─── 1.40 · SESSION HISTORY ─── -->
+<div class="scr" id="c_1_40">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="c140.t">Sessions</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="display d-xl" data-i18n="c140.h">Your sessions.</div>
+      <div class="it mt3" data-i18n="c140.s">Four this spring.</div>
+    </div>
+
+    <div class="mt6">
+      <div style="padding: 20px 0; border-top: 1px solid var(--encre); cursor: pointer;">
+        <div style="display:flex; justify-content: space-between; align-items: baseline;">
+          <span class="label label-tabac">21 APR · N° 042</span>
+          <span class="mono-s">CHF 4,906</span>
+        </div>
+        <div class="display d-m mt2">With Camille B.</div>
+        <div class="it-s mt1" data-i18n="c140.h1">Gala Geneva · 3 pieces · 54 min</div>
+      </div>
+      <div style="padding: 20px 0; border-top: 1px solid var(--ink-22); cursor: pointer;">
+        <div style="display:flex; justify-content: space-between; align-items: baseline;">
+          <span class="label">5 APR · N° 038</span>
+          <span class="mono-s">CHF 2,140</span>
+        </div>
+        <div class="display d-m mt2">With Antoine D.</div>
+        <div class="it-s mt1" data-i18n="c140.h2">Weekend capsule · 2 pieces · 48 min</div>
+      </div>
+      <div style="padding: 20px 0; border-top: 1px solid var(--ink-22); border-bottom: 1px solid var(--ink-22); cursor: pointer;">
+        <div style="display:flex; justify-content: space-between; align-items: baseline;">
+          <span class="label">22 MAR · N° 029</span>
+          <span class="mono-s">CHF 6,280</span>
+        </div>
+        <div class="display d-m mt2">With Camille B.</div>
+        <div class="it-s mt1" data-i18n="c140.h3">Board dinner · 4 pieces · 72 min</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.41 · PRIVACY & DATA ─── -->
+<div class="scr" id="c_1_41">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="c141.t">Privacy & data</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="display d-l" data-i18n="c141.h">Yours,<br>always.</div>
+    </div>
+
+    <div class="mt6">
+      <div class="label" data-i18n="c141.s1">Your dossier</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="serif mt3" data-i18n="c141.d">Your fashionistas see the facts and notes needed to serve you. You see everything. Edit or delete any line.</div>
+      <div class="mt3">
+        <span class="label label-tabac" style="cursor: pointer;" data-i18n="c141.dv">→  VIEW YOUR DOSSIER</span>
+      </div>
+    </div>
+
+    <div class="mt7">
+      <div class="label" data-i18n="c141.s2">Your sessions</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="serif mt3" data-i18n="c141.ses">Transcribed for quality, kept 90 days, then deleted. Audio is not retained. Video is never recorded.</div>
+    </div>
+
+    <div class="mt7">
+      <div class="label" data-i18n="c141.s3">Request</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="row"><span class="serif" data-i18n="c141.r1">Download all my data</span><span class="label">→</span></div>
+      <div class="row"><span class="serif" data-i18n="c141.r2">Delete my account</span><span class="label" style="color: var(--signal);">→</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1.42 · MEMBERSHIP ─── -->
+<div class="scr" id="c_1_42">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="c142.t">House</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="display d-l" data-i18n="c142.h">Membership.</div>
+    </div>
+
+    <div class="card card-ink mt5" style="padding: 28px; position: relative;">
+      <div class="seal" style="position: absolute; top: 20px; right: 20px;"></div>
+      <div class="label label-paper" data-i18n="c142.t1">BY INVITATION</div>
+      <div class="display d-m mt3" style="color: var(--papier);">Maison Privé</div>
+      <div class="it mt2" style="color: var(--paper-72);" data-i18n="c142.t1s">Priority booking · dedicated fashionista · unlimited dossier</div>
+      <div class="mt5" style="display: flex; justify-content: space-between; align-items: baseline;">
+        <span class="label label-paper" data-i18n="c142.since">Member since</span>
+        <span class="it" style="color: var(--papier);">April 2026</span>
+      </div>
+    </div>
+
+    <div class="mt6">
+      <div class="row">
+        <span class="serif" data-i18n="c142.r1">Your invitation code</span>
+        <span class="mono-s" style="color: var(--tabac); letter-spacing: 0.18em;">MAI-V-0471</span>
+      </div>
+      <div class="row">
+        <span class="serif" data-i18n="c142.r2">Invite a friend</span>
+        <span class="label">→</span>
+      </div>
+      <div class="row">
+        <span class="serif" data-i18n="c142.r3">The concierge</span>
+        <span class="label">→</span>
+      </div>
+    </div>
+
+    <div style="margin-top: auto; padding: 32px 0;">
+      <div class="it-s" style="text-align: center; cursor: pointer;" data-i18n="c142.so">Sign out</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     PRO APP · 13 SCREENS
+     Feature 4 · Fashionista side
+     ════════════════════════════════════════════════════════════════════ -->
+
+<!-- ─── 2.01 · PRO WELCOME ─── -->
+<div class="scr" id="p_2_01">
+  <div class="body" style="justify-content:flex-end; padding-top: 120px;">
+    <div>
+      <div class="label label-tabac" data-i18n="p201.k">Professional</div>
+      <div class="display d-xxl mt4" style="margin-top:20px;" data-i18n="p201.h">Good evening,<br>Camille.</div>
+      <div class="rule-tabac mt5"></div>
+      <div class="it-l mt5" style="max-width: 280px;" data-i18n="p201.s">Four sessions tonight. First at nineteen hundred.</div>
+    </div>
+    <div style="margin-top: auto; padding-bottom: 8px;">
+      <button class="btn btn-ink" data-i18n="p201.b">Enter the atelier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 2.02 · TODAY ─── -->
+<div class="scr" id="p_2_02">
+  <div class="topnav">
+    <span class="display d-s" style="letter-spacing: 0.1em;">M</span>
+    <span class="nav-title" data-i18n="p202.t">Today</span>
+    <span class="nav-btn" style="font-size: 14px;">⋯</span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="label" data-i18n="p202.k">This week</div>
+      <div class="display d-xxl mt3" style="color: var(--tabac);">3,240</div>
+      <div class="it-s mt2" data-i18n="p202.s">Four sessions · 60% retained</div>
+    </div>
+
+    <div class="rule-ink mt6"></div>
+
+    <div class="mt6">
+      <div class="label" data-i18n="p202.sc">Tonight</div>
+      <div class="rule-tabac mt2"></div>
+
+      <!-- Next session — dark card, highlighted -->
+      <div class="card card-ink mt4" style="padding: 24px;">
+        <div class="label label-paper">19:00 · 60 MIN</div>
+        <div class="display d-m mt3" style="color: var(--papier);">Madame V. L.</div>
+        <div class="it mt2" style="color: var(--paper-72);" data-i18n="p202.b1">Gala Geneva · CHF 3–5k · avoid yellow</div>
+        <div class="mt5" style="display: flex; gap: 24px;">
+          <span class="label label-paper" style="cursor: pointer;" data-i18n="p202.do">READ DOSSIER →</span>
+          <span class="label label-paper" style="cursor: pointer;" data-i18n="p202.pr">PREPARE →</span>
+        </div>
+      </div>
+
+      <div style="padding: 20px 0; border-top: 1px solid var(--ink-22); margin-top: 16px;">
+        <div class="label">21:00 · 45 MIN</div>
+        <div class="display d-m mt2">Madame A. K.</div>
+        <div class="it-s mt1" data-i18n="p202.b2">Spring refresh · CHF 2–3k</div>
+      </div>
+
+      <div style="padding: 20px 0; border-top: 1px solid var(--ink-22); border-bottom: 1px solid var(--ink-22);">
+        <div class="label" data-i18n="p202.tom">TOMORROW · 11:00</div>
+        <div class="display d-m mt2">M. Al-S.</div>
+        <div class="it-s mt1" data-i18n="p202.b3">Travel capsule · delivery to Dolder</div>
+      </div>
+    </div>
+
+    <div style="height: 60px;"></div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tab active"><span class="tab-icon">◐</span><span data-i18n="tab.p1">Today</span></div>
+    <div class="tab"><span class="tab-icon">☰</span><span data-i18n="tab.p2">Clients</span></div>
+    <div class="tab"><span class="tab-icon">▭</span><span data-i18n="tab.p3">Chat</span></div>
+    <div class="tab"><span class="tab-icon">○</span><span data-i18n="tab.p4">Me</span></div>
+  </div>
+</div>
+
+<!-- ─── 2.10 · INCOMING REQUEST ─── -->
+<div class="scr" id="p_2_10">
+  <div class="topnav">
+    <span class="nav-btn">✕</span>
+    <span class="label label-tabac" data-i18n="p210.k">New request</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div class="center" style="padding-top: 24px; padding-bottom: 24px;">
+      <div class="photo" style="width: 96px; height: 96px; border-radius: 50%;"></div>
+      <div class="display d-l mt5">Madame R. T.</div>
+      <div class="mono-s mt3" style="color: var(--ink-55); letter-spacing: 0.26em;" data-i18n="p210.n">NEW · FIRST SESSION</div>
+    </div>
+
+    <div class="mt4">
+      <div class="plate">
+        <span data-i18n="p210.p">REQUESTED</span>
+        <span>FIRST BOOKING</span>
+      </div>
+      <div class="mt4">
+        <div class="display d-m" data-i18n="p210.w">Tomorrow · 16:00</div>
+        <div class="it mt3" style="font-size: 16px;" data-i18n="p210.br">"A weekend capsule for St-Moritz. Budget CHF 2,000–3,000. No fur."</div>
+      </div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px;">
+      <button class="btn btn-ink" data-i18n="p210.b1">Accept · open chat</button>
+      <div style="margin-top: 16px; text-align: center;">
+        <span class="label label-tabac" style="cursor: pointer;" data-i18n="p210.b2">DECLINE POLITELY</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 2.11 · CLIENT DOSSIER (pro view, AI vs human distinguished) ─── -->
+<div class="scr" id="p_2_11">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="p211.t">Client dossier</span>
+    <span class="nav-btn" style="font-size: 14px;">⊙</span>
+  </div>
+
+  <div class="body">
+    <div class="plate">
+      <span data-i18n="p211.p">ARCHIVUM · FASHIONISTA</span>
+      <span>N° 00471</span>
+    </div>
+
+    <div class="mt5">
+      <div class="display d-xl">Madame V. L.</div>
+      <div class="mono-s mt2" style="color: var(--ink-55); letter-spacing: 0.22em;" data-i18n="p211.st">4 SESSIONS · CHF 17,420 · APRIL</div>
+    </div>
+
+    <div class="mt6">
+      <div class="label" data-i18n="p211.s1">At a glance</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="it-l mt4" data-i18n="p211.g">Swiss banker, mid-forties. Classic-leaning. Values time above all. Communicates briefly; decides fast. Do not oversell.</div>
+    </div>
+
+    <div class="mt6">
+      <div class="label" data-i18n="p211.s2">Hard facts</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="mt4">
+        <div class="row"><span class="label-s label" data-i18n="p211.f1">Sizes</span><span class="it">IT 40 · FR 38 · 37 · 28L</span></div>
+        <div class="row"><span class="label-s label" data-i18n="p211.f2">Fits well</span><span class="it">Cucinelli · The Row · Loro Piana</span></div>
+        <div class="row"><span class="label-s label" data-i18n="p211.f3">Avoid</span><span class="it">Logos · yellow · Khaite</span></div>
+        <div class="row"><span class="label-s label" data-i18n="p211.f4">Budget</span><span class="it">CHF 2,000 – 10,000</span></div>
+      </div>
+    </div>
+
+    <!-- Human notes — italic, cream background -->
+    <div class="mt6">
+      <div class="label" data-i18n="p211.s3">Your notes</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="mt4" style="background: var(--os); padding: 20px; border-left: 2px solid var(--tabac);">
+        <div class="it-l" data-i18n="p211.hn">Daughter Sofia, 15, also into fashion. Husband prefers navy/grey. Prefers Cucinelli for work, The Row for evening.</div>
+        <div class="mono-s mt4" style="color: var(--ink-55); letter-spacing: 0.24em;" data-i18n="p211.hnm">— YOURS · 22 MARCH</div>
+      </div>
+    </div>
+
+    <!-- AI notes — plain, lighter, sources cited -->
+    <div class="mt6">
+      <div class="label" data-i18n="p211.s4">Inferred</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="mt4" style="padding: 20px; border: 1px dashed var(--ink-22);">
+        <div class="serif" data-i18n="p211.ai">Cashmere camel coat for Milano — priority November. Daughter's 16th birthday gift needed May.</div>
+        <div class="mono-s mt4" style="color: var(--ink-55); letter-spacing: 0.24em;" data-i18n="p211.aim">— INFERRED · SOURCE: 22.04 CHAT</div>
+      </div>
+    </div>
+
+    <div style="height: 40px;"></div>
+  </div>
+</div>
+
+<!-- ─── 2.12 · PRO CHAT ─── -->
+<div class="scr" id="p_2_12">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <div style="text-align: center;">
+      <div class="serif" style="font-size: 14px;">Madame V. L.</div>
+      <div class="mono-s mt1" style="color: var(--tabac); letter-spacing: 0.22em;" data-i18n="p212.sub">TONIGHT · 19:00</div>
+    </div>
+    <span class="nav-btn" style="font-size: 14px;">⋯</span>
+  </div>
+
+  <div class="body" style="padding: 0 24px 0;">
+    <div style="flex: 1; display: flex; flex-direction: column;">
+      <div class="chat-sec" data-i18n="p212.s">Pre-session · 18 April</div>
+
+      <div class="bubble b-me" data-i18n="p212.b1">Bonsoir Madame. Black tie in Geneva?</div>
+      <div class="bubble b-them" data-i18n="p212.b2">Yes. My husband in navy, I coordinate softly — not matching.</div>
+      <div class="bubble b-me" data-i18n="p212.b3">Understood. Cucinelli first for the silhouette, then The Row for the coat.</div>
+      <div class="bubble b-them" data-i18n="p212.b4">Not Khaite. Budget 3–5k.</div>
+      <div class="bubble b-me" data-i18n="p212.b5">Noted. À jeudi.</div>
+
+      <div class="b-sys bubble mt4" data-i18n="p212.sys">Session in 2 hours · Open prep</div>
+    </div>
+
+    <div class="chat-in">
+      <input placeholder="Write to Madame V. L.…" />
+      <span class="label label-tabac" style="cursor: pointer;">SEND</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 2.13 · GO-LIVE PREP ─── -->
+<div class="scr" id="p_2_13">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="p213.t">Go live</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="label label-tabac" data-i18n="p213.k">5 min to session</div>
+      <div class="display d-l mt3" data-i18n="p213.h">Ready, Camille?</div>
+    </div>
+
+    <div class="mt6">
+      <div class="plate">
+        <span data-i18n="p213.p">SESSION N° 042</span>
+        <span>19:00</span>
+      </div>
+      <div class="mt4">
+        <div class="display d-m">Madame V. L.</div>
+        <div class="it mt2" data-i18n="p213.br">Gala Geneva · CHF 3–5k</div>
+      </div>
+    </div>
+
+    <div class="mt6">
+      <div class="row">
+        <span class="serif" data-i18n="p213.r1">Camera & audio</span>
+        <span class="label label-tabac">READY</span>
+      </div>
+      <div class="row">
+        <span class="serif" data-i18n="p213.r2">Connection · 5G</span>
+        <span class="label label-tabac">STRONG</span>
+      </div>
+      <div class="row">
+        <span class="serif" data-i18n="p213.r3">Boutique</span>
+        <span class="label label-tabac">CUCINELLI · 42</span>
+      </div>
+    </div>
+
+    <div class="mt6">
+      <div class="label" data-i18n="p213.l">Reminder</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="it mt3" data-i18n="p213.n">Session is transcribed for quality. Audio and video are not recorded. Client consent already granted.</div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px;">
+      <button class="btn btn-ink" data-i18n="p213.b">Go live</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 2.20 · PRESENT ITEM ─── -->
+<div class="scr" id="p_2_20">
+  <div class="topnav">
+    <span class="nav-btn">✕</span>
+    <span class="nav-title" data-i18n="p220.t">Present an item</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="display d-l" data-i18n="p220.h">Show this to<br>Madame V.</div>
+    </div>
+
+    <div class="photo photo-portrait mt5" style="width: 100%;"></div>
+
+    <div class="field">
+      <div class="field-l" data-i18n="p220.l1">House</div>
+      <input class="input" value="Brunello Cucinelli" />
+    </div>
+
+    <div class="field">
+      <div class="field-l" data-i18n="p220.l2">Piece</div>
+      <input class="input" value="Silk midi dress, obsidian" />
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <div class="field">
+        <div class="field-l" data-i18n="p220.l3">Size</div>
+        <input class="input" value="38" />
+      </div>
+      <div class="field">
+        <div class="field-l" data-i18n="p220.l4">Price CHF</div>
+        <input class="input" value="2,180" />
+      </div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px;">
+      <button class="btn btn-ink" data-i18n="p220.b">Present now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 2.21 · PRO · STREAMING ─── -->
+<div class="scr" id="p_2_21">
+  <div class="live">
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      <span class="live-badge-t">LIVE</span>
+    </div>
+    <div class="live-timer">
+      <div class="live-timer-n">00:24:18</div>
+      <div class="live-timer-r" data-i18n="p221.earn">60% YOURS</div>
+    </div>
+    <div class="live-pro">
+      <div class="live-pro-av"></div>
+      <span class="live-pro-n">Madame V.</span>
+    </div>
+
+    <div class="item-card">
+      <div class="label label-tabac mb3" data-i18n="p221.pr">PRESENTING</div>
+      <div class="item-head">
+        <div class="item-photo"></div>
+        <div class="item-info">
+          <div class="mono-s" style="color: var(--ink-55); letter-spacing: 0.22em;">BRUNELLO CUCINELLI</div>
+          <div class="display d-s mt2">Silk midi dress</div>
+          <div class="it-s mt2">Size 38 · CHF 2,180</div>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;">
+        <button class="act" style="background: var(--creme); color: var(--encre);" data-i18n="p221.photo">+ PHOTO</button>
+        <button class="act act-yes" data-i18n="p221.done">DONE</button>
+      </div>
+    </div>
+
+    <div class="tray">
+      <div class="tray-head">
+        <span class="mono-s" style="color: var(--paper-55); letter-spacing: 0.22em;" data-i18n="p221.tr">APPROVED · 3 · PASSED · 2</span>
+        <span class="mono-s" style="color: var(--paper-85);">CHF 4,840</span>
+      </div>
+      <div class="tray-items">
+        <div class="tray-it"></div>
+        <div class="tray-it"></div>
+        <div class="tray-it"></div>
+        <div class="tray-it passed"></div>
+        <div class="tray-it passed"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 2.22 · CLOSE SESSION ─── -->
+<div class="scr" id="p_2_22">
+  <div class="topnav">
+    <span style="width:32px;"></span>
+    <span class="nav-title" data-i18n="p222.t">Close · 54 min</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="label label-tabac" data-i18n="p222.k">Your work tonight</div>
+      <div class="display d-l mt3" data-i18n="p222.h">Well done,<br>Camille.</div>
+    </div>
+
+    <div class="mt6">
+      <div class="row">
+        <span class="label" data-i18n="p222.r1">Approved</span>
+        <span class="mono-l">3 pieces</span>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="p222.r2">Merchandise</span>
+        <span class="mono-l">CHF 4,840</span>
+      </div>
+    </div>
+
+    <div class="mt6">
+      <div class="plate">
+        <span data-i18n="p222.p">YOUR SHARE</span>
+        <span>60 / 40</span>
+      </div>
+      <div class="mt4">
+        <div class="row">
+          <span class="serif" data-i18n="p222.e1">Session earning</span>
+          <span class="mono-l">CHF 130</span>
+        </div>
+        <div class="row">
+          <span class="serif" data-i18n="p222.e2">Commission on sale</span>
+          <span class="mono-l">CHF 484</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt5" style="padding-top: 16px; border-top: 1px solid var(--encre); display: flex; justify-content: space-between; align-items: baseline;">
+      <span class="display d-m" data-i18n="p222.tot">Total tonight</span>
+      <span class="display d-m" style="color: var(--tabac);">CHF 614</span>
+    </div>
+
+    <div class="mt7">
+      <div class="label" data-i18n="p222.l">Private note (only you see this)</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="mt3" style="background: var(--os); padding: 16px; border-left: 2px solid var(--tabac);">
+        <textarea class="input" style="border: none; min-height: 60px; font-size: 15px; resize: none; width: 100%;" data-i18n-placeholder="p222.ph" placeholder="Mentioned Milano November — camel cashmere. Check Cucinelli autumn drop late September."></textarea>
+      </div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px;">
+      <button class="btn btn-ink" data-i18n="p222.b">Close & dispatch courier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 2.30 · COURIER HANDOFF ─── -->
+<div class="scr" id="p_2_30">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="p230.t">Courier</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="label label-tabac" data-i18n="p230.k">Arriving in 8 min</div>
+      <div class="display d-l mt3" data-i18n="p230.h">Miguel is coming.</div>
+      <div class="it mt3" data-i18n="p230.s">Prepare the three pieces at the front desk.</div>
+    </div>
+
+    <div class="mt6" style="padding: 20px 0; border-top: 1px solid var(--ink-22); border-bottom: 1px solid var(--ink-22); display: flex; gap: 14px; align-items: center;">
+      <div class="av" style="width: 48px; height: 48px;"></div>
+      <div style="flex: 1;">
+        <div class="serif">Miguel · Stuart</div>
+        <div class="it-s mt1" data-i18n="p230.van">Van ZH 442 981</div>
+      </div>
+      <span class="label label-tabac" style="cursor: pointer;" data-i18n="p230.call">CALL</span>
+    </div>
+
+    <div class="mt6">
+      <div class="label" data-i18n="p230.l">To dispatch</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="mt4" style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; gap: 12px; align-items: baseline;">
+          <div class="seal-s" style="margin-top: 6px;"></div>
+          <div style="flex: 1;">
+            <div class="serif">Cucinelli silk midi · 38</div>
+          </div>
+          <span class="mono-s">CHF 2,180</span>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: baseline;">
+          <div class="seal-s" style="margin-top: 6px;"></div>
+          <div style="flex: 1;">
+            <div class="serif">The Row evening coat · S</div>
+          </div>
+          <span class="mono-s">CHF 1,940</span>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: baseline;">
+          <div class="seal-s" style="margin-top: 6px;"></div>
+          <div style="flex: 1;">
+            <div class="serif">Aquazzura satin pumps · 37</div>
+          </div>
+          <span class="mono-s">CHF 720</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px;">
+      <button class="btn btn-ink" data-i18n="p230.b">Confirm handoff</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 2.31 · PRIVATE NOTE ─── -->
+<div class="scr" id="p_2_31">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="p231.t">Private note</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="label label-tabac" data-i18n="p231.k">Only you see this</div>
+      <div class="display d-l mt3" data-i18n="p231.h">About<br>Madame V.</div>
+    </div>
+
+    <div class="mt6" style="background: var(--os); padding: 24px; border-left: 2px solid var(--tabac);">
+      <div class="it-l" style="line-height: 1.6;" data-i18n="p231.v">Mentioned Milano November — camel cashmere coat. Check Cucinelli autumn drop late September. Daughter Sofia 16 in May, reach out early April with ideas.</div>
+      <div class="mono-s mt5" style="color: var(--ink-55); letter-spacing: 0.22em;" data-i18n="p231.d">21 APRIL · 20:14</div>
+    </div>
+
+    <div class="mt5">
+      <div class="label" data-i18n="p231.l">Visibility</div>
+      <div class="rule-tabac mt2"></div>
+      <div class="it mt3" data-i18n="p231.vis">Fashionista-only. Never shown to the client. Excluded from LLM dossier summaries.</div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px; display: flex; gap: 12px;">
+      <button class="btn btn-paper" data-i18n="p231.b2" style="flex:1;">Edit</button>
+      <button class="btn btn-ink" data-i18n="p231.b1" style="flex:1;">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 2.40 · EARNINGS ─── -->
+<div class="scr" id="p_2_40">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="p240.t">Earnings</span>
+    <span class="nav-btn" style="font-size: 14px;">⊙</span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="label label-tabac" data-i18n="p240.k">Week 17</div>
+      <div class="display d-xxl mt3" style="color: var(--tabac);">3,240</div>
+      <div class="it mt2" data-i18n="p240.s">Four sessions · 60% retention · paid Monday</div>
+    </div>
+
+    <div class="mt7">
+      <div class="label" data-i18n="p240.l">This week</div>
+      <div class="rule-tabac mt2"></div>
+
+      <div style="padding: 16px 0; border-bottom: 1px solid var(--ink-12); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div class="serif">Madame V. L.</div>
+          <div class="it-s mt1" data-i18n="p240.e1">21 April · 54 min</div>
+        </div>
+        <span class="mono">CHF 614</span>
+      </div>
+      <div style="padding: 16px 0; border-bottom: 1px solid var(--ink-12); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div class="serif">M. Al-Saud</div>
+          <div class="it-s mt1" data-i18n="p240.e2">19 April · 72 min</div>
+        </div>
+        <span class="mono">CHF 1,340</span>
+      </div>
+      <div style="padding: 16px 0; border-bottom: 1px solid var(--ink-12); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div class="serif">Madame A. K.</div>
+          <div class="it-s mt1" data-i18n="p240.e3">17 April · 45 min</div>
+        </div>
+        <span class="mono">CHF 820</span>
+      </div>
+      <div style="padding: 16px 0; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div class="serif">Madame R. T.</div>
+          <div class="it-s mt1" data-i18n="p240.e4">15 April · 30 min</div>
+        </div>
+        <span class="mono">CHF 466</span>
+      </div>
+    </div>
+
+    <div class="mt6">
+      <div class="plate">
+        <span data-i18n="p240.np">NEXT PAYOUT</span>
+        <span>MONDAY</span>
+      </div>
+      <div class="mt4" style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div>
+          <div class="display d-m">Monday · 28 April</div>
+          <div class="it-s mt1" data-i18n="p240.bank">To UBS · •• 8820</div>
+        </div>
+        <div class="display d-m" style="color: var(--tabac);">3,240</div>
+      </div>
+    </div>
+
+    <div style="height: 40px;"></div>
+  </div>
+</div>
+
+<!-- ─── 2.41 · AVAILABILITY ─── -->
+<div class="scr" id="p_2_41">
+  <div class="topnav">
+    <span class="nav-btn">←</span>
+    <span class="nav-title" data-i18n="p241.t">Your hours</span>
+    <span style="width:32px;"></span>
+  </div>
+  <div class="body">
+    <div>
+      <div class="display d-l" data-i18n="p241.h">Office hours.</div>
+      <div class="it mt3" data-i18n="p241.s">Messages outside hours are held until morning.</div>
+    </div>
+
+    <div class="mt6">
+      <div class="row"><span class="serif">Monday</span><span class="mono-s">10:00 — 22:00</span></div>
+      <div class="row"><span class="serif">Tuesday</span><span class="mono-s">10:00 — 22:00</span></div>
+      <div class="row"><span class="serif">Wednesday</span><span class="it-s" style="color: var(--ink-55);" data-i18n="p241.o1">— off —</span></div>
+      <div class="row"><span class="serif">Thursday</span><span class="mono-s">15:00 — 23:00</span></div>
+      <div class="row"><span class="serif">Friday</span><span class="mono-s">10:00 — 20:00</span></div>
+      <div class="row"><span class="serif">Saturday</span><span class="mono-s">11:00 — 18:00</span></div>
+      <div class="row"><span class="serif">Sunday</span><span class="it-s" style="color: var(--ink-55);" data-i18n="p241.o2">— off —</span></div>
+    </div>
+
+    <div class="mt6" style="background: var(--os); padding: 20px; border-left: 2px solid var(--tabac);">
+      <div class="label mb2" data-i18n="p241.l">Auto-reply</div>
+      <div class="it" data-i18n="p241.a">"Camille is offline. For urgent matters, Maison Concierge is available."</div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px;">
+      <button class="btn btn-paper" data-i18n="p241.b">Edit hours</button>
+    </div>
+  </div>
+</div>
+
+        <!-- /phone-screen -->
+      </div>
+      <!-- /phone -->
+    </div>
+  </main>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════════════
+// Minimal controller: surface switch, screen nav, language
+// ════════════════════════════════════════════════════════════════════
+
+const CLIENT = [
+  {label:'Onboarding', items:[
+    ['1.01','Welcome','c_1_01'],
+    ['1.02','Consent','c_1_02'],
+    ['1.03','Ready','c_1_03'],
+  ]},
+  {label:'Before', items:[
+    ['1.10','Atelier · Browse','c_1_10'],
+    ['1.11','Fashionista','c_1_11'],
+    ['1.12','Book · Brief','c_1_12'],
+    ['1.13','Confirm & Pay','c_1_13'],
+    ['1.14','Confirmed','c_1_14'],
+    ['1.15','Pre-session Chat','c_1_15'],
+  ]},
+  {label:'Session', items:[
+    ['1.20','Session Prep','c_1_20'],
+    ['1.21','Live · Presenting','c_1_21'],
+    ['1.22','Live · Chat','c_1_22'],
+    ['1.23','Live · Closing','c_1_23'],
+  ]},
+  {label:'After', items:[
+    ['1.30','Delivery','c_1_30'],
+    ['1.31','Delivered','c_1_31'],
+    ['1.32','Post-session Chat','c_1_32'],
+    ['1.33','Your Dossier','c_1_33'],
+  ]},
+  {label:'House', items:[
+    ['1.40','Sessions','c_1_40'],
+    ['1.41','Privacy & Data','c_1_41'],
+    ['1.42','Membership','c_1_42'],
+  ]},
+];
+
+const PRO = [
+  {label:'Start', items:[
+    ['2.01','Pro Welcome','p_2_01'],
+    ['2.02','Today','p_2_02'],
+  ]},
+  {label:'Prep', items:[
+    ['2.10','Incoming Request','p_2_10'],
+    ['2.11','Client Dossier','p_2_11'],
+    ['2.12','Pro Chat','p_2_12'],
+    ['2.13','Go-Live Prep','p_2_13'],
+  ]},
+  {label:'Session', items:[
+    ['2.20','Present Item','p_2_20'],
+    ['2.21','Streaming','p_2_21'],
+    ['2.22','Close Session','p_2_22'],
+  ]},
+  {label:'After', items:[
+    ['2.30','Courier Handoff','p_2_30'],
+    ['2.31','Private Note','p_2_31'],
+  ]},
+  {label:'Operations', items:[
+    ['2.40','Earnings','p_2_40'],
+    ['2.41','Availability','p_2_41'],
+  ]},
+];
+
+const I18N = {
+  en: {},
+  fr: {
+    'c101.h': 'Bonsoir,<br>Madame.',
+    'c101.s': 'Un atelier. En direct. Livré.',
+    'c102.h': 'Discrétion absolue.',
+    'c103.h': 'Véronique.',
+    'p201.h': 'Bonsoir,<br>Camille.'
+  },
+  de: {
+    'c101.h': 'Guten Abend,<br>Madame.',
+    'c101.s': 'Ein Atelier. Live. Geliefert.',
+    'p201.h': 'Guten Abend,<br>Camille.'
+  },
+  ar: {
+    'c101.h': 'مساء الخير<br>سيدتي.',
+    'c101.s': 'أتيليه. مباشر. يصل إليك.',
+    'p201.h': 'مساء الخير<br>كاميل.'
+  }
+};
+
+// Dark screens (live session) — invert status bar + hide it
+const HIDE_SB = ['c_1_21','c_1_22','p_2_21'];
+
+let app = 'client';
+let lang = 'en';
+let current = 'c_1_01';
+
+function sections() { return app === 'client' ? CLIENT : PRO; }
+
+function renderIndex() {
+  const root = document.getElementById('index');
+  root.innerHTML = '';
+  sections().forEach(sec => {
+    const h = document.createElement('div');
+    h.className = 'sb-section';
+    h.textContent = sec.label;
+    root.appendChild(h);
+    sec.items.forEach(([num,title,id]) => {
+      const item = document.createElement('div');
+      item.className = 'sb-item' + (id === current ? ' active' : '');
+      item.onclick = () => showScreen(id);
+      item.innerHTML = `<span class="sb-it-num">${num}</span><span class="sb-it-title">${title}</span>`;
+      root.appendChild(item);
+    });
+  });
+}
+
+function findScreen(id) {
+  for (const sec of sections()) {
+    for (const it of sec.items) {
+      if (it[2] === id) return it;
+    }
+  }
+  return null;
+}
+
+function showScreen(id) {
+  current = id;
+  document.querySelectorAll('.scr').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active');
+
+  const meta = findScreen(id);
+  if (meta) {
+    document.getElementById('capNum').textContent = meta[0];
+    document.getElementById('capTitle').textContent = meta[1];
+  }
+
+  const sb = document.getElementById('statusBar');
+  if (sb) {
+    sb.style.display = HIDE_SB.includes(id) ? 'none' : 'flex';
+  }
+
+  renderIndex();
+}
+
+function showApp(a) {
+  app = a;
+  document.querySelectorAll('.sb-tab').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase() === a);
+  });
+  const first = sections()[0].items[0][2];
+  showScreen(first);
+}
+
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.sb-lang').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase() === l);
+  });
+  document.body.dir = (l === 'ar') ? 'rtl' : 'ltr';
+  document.documentElement.lang = l;
+
+  if (l === 'en') {
+    // For proper implementation we'd cache EN. For now, this works one-way.
+    return;
+  }
+  const d = I18N[l] || {};
+  Object.entries(d).forEach(([k,v]) => {
+    document.querySelectorAll(`[data-i18n="${k}"]`).forEach(el => {
+      el.innerHTML = v;
+    });
+  });
+}
+
+renderIndex();
+</script>
+</body>
+</html>
